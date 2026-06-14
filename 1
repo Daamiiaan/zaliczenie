@@ -1,0 +1,28 @@
+class Publikacja:
+    def __init__(self, Tytul, Autor, Rok, Liczba_stron):
+        self.Tytul = Tytul
+        self.Autor = Autor
+        self.Rok = Rok
+        self.Liczba_stron = Liczba_stron
+    def opis(self):
+        return(self.Tytul + " " + self.Autor)
+
+class Ksiazka(Publikacja):
+    def opis(self):
+        return f"Książka: {self.Tytul} - {self.Autor}, {self.Rok}, stron: {self.Liczba_stron}"
+
+class Artykul(Publikacja):
+    def opis(self):
+        return f"Artykuł: {self.Tytul} - {self.Autor}, {self.Rok}, stron: {self.Liczba_stron}"
+Publikacje = []
+f = open("dane.txt")
+for linia in f:
+    linia = linia.strip()
+    Typ, Tytul, Autor, Rok, Liczba_stron = linia.split(";")
+    if Typ =="ksiazka":
+        Publikacje.append(Ksiazka(Tytul, Autor, Rok, Liczba_stron))
+    else:
+        Publikacje.append(Artykul(Tytul, Autor, Rok, Liczba_stron))
+
+for p in Publikacje:
+    print(p.opis())
